@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เงินห้อง m.4/8</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-900: #0f1f3d;
+    --blue-800: #1a3260;
+    --blue-600: #1d4ed8;
+    --blue-500: #3b82f6;
+    --blue-400: #60a5fa;
+    --blue-100: #dbeafe;
+    --blue-50:  #eff6ff;
+    --green:    #22c55e;
+    --red:      #ef4444;
+    --gray-900: #111827;
+    --gray-700: #374151;
+    --gray-500: #6b7280;
+    --gray-300: #d1d5db;
+    --gray-100: #f3f4f6;
+    --white:    #ffffff;
+    --radius:   14px;
+    --shadow:   0 4px 24px rgba(29,78,216,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--blue-50);
+    color: var(--gray-900);
+    min-height: 100vh;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInFast {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes popIn {
+    0%   { opacity: 0; transform: scale(0.92) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)}
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; } 50% { opacity: 0.6; }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .page.active { animation: fadeIn 0.28s ease both; }
+  .card { animation: slideUp 0.3s ease both; }
+  .fee-item:nth-child(1) { animation-delay: 0.04s; }
+  .fee-item:nth-child(2) { animation-delay: 0.08s; }
+  .fee-item:nth-child(3) { animation-delay: 0.12s; }
+  .fee-item:nth-child(4) { animation-delay: 0.16s; }
+  .fee-item:nth-child(5) { animation-delay: 0.20s; }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-800) 100%);
+    color: var(--white);
+    padding: 20px 20px 28px;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+  }
+  .header-inner { max-width: 600px; margin: 0 auto; }
+  .header-top { display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+  .brand span { color: var(--blue-400); }
+  .header-sub { font-size: 13px; color: var(--blue-400); margin-top: 4px; }
+
+  .header-btns { display: flex; gap: 8px; align-items: center; }
+  .btn-header {
+    background: rgba(255,255,255,0.12);
+    border: none; border-radius: 8px;
+    color: var(--white); font-family: 'Sarabun', sans-serif;
+    font-size: 13px; padding: 7px 14px; cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    font-weight: 600;
+  }
+  .btn-header:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+  .btn-header:active { transform: scale(0.96); }
+  .btn-header.admin-active {
+    background: rgba(96,165,250,0.3);
+    border: 1px solid rgba(96,165,250,0.5);
+  }
+
+  /* ===== MAIN ===== */
+  main { max-width: 600px; margin: 0 auto; padding: 20px 16px 80px; }
+
+  /* ===== PAGES ===== */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title {
+    font-size: 13px; font-weight: 700; color: var(--blue-600);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 12px; margin-top: 24px;
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  /* ===== CARD ===== */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 12px;
+    transition: box-shadow 0.2s;
+  }
+
+  /* ===== FEE ITEM ===== */
+  .fee-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 18px; cursor: pointer;
+    border-bottom: 1px solid var(--gray-100);
+    transition: background 0.15s, transform 0.15s;
+    animation: slideUp 0.3s ease both;
+  }
+  .fee-item:last-child { border-bottom: none; }
+  .fee-item:hover { background: var(--blue-50); transform: translateX(2px); }
+  .fee-item:active { background: var(--blue-100); }
+  .fee-item-left { flex: 1; }
+  .fee-item-name { font-size: 16px; font-weight: 700; color: var(--gray-900); }
+  .fee-item-amount { font-size: 13px; color: var(--blue-600); font-weight: 600; margin-top: 2px; }
+  .fee-item-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .pill {
+    font-size: 12px; font-weight: 700; border-radius: 20px;
+    padding: 3px 10px; white-space: nowrap;
+  }
+  .pill-green { background: #dcfce7; color: #15803d; }
+  .pill-red   { background: #fee2e2; color: #b91c1c; }
+  .pill-blue  { background: var(--blue-100); color: var(--blue-800); }
+
+  /* ===== SUMMARY BAR ===== */
+  .summary-bar {
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
+    color: var(--white); border-radius: var(--radius);
+    padding: 18px 20px; margin-bottom: 20px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    text-align: center; gap: 8px;
+    box-shadow: var(--shadow);
+    animation: popIn 0.35s ease both;
+  }
+  .summary-bar-num { font-size: 22px; font-weight: 800; }
+  .summary-bar-label { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+
+  /* ===== STUDENT LIST ===== */
+  .student-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--gray-100);
+    transition: background 0.12s;
+  }
+  .student-item:last-child { border-bottom: none; }
+  .student-item:hover { background: var(--blue-50); }
+  .student-num { font-size: 12px; color: var(--gray-500); font-weight: 600; width: 28px; }
+  .student-name { flex: 1; font-size: 15px; font-weight: 600; }
+  .status-icon { font-size: 20px; }
+  .toggle-btn {
+    background: none; border: none; font-size: 20px;
+    cursor: pointer; padding: 4px 6px; border-radius: 8px;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .toggle-btn:hover { background: var(--gray-100); transform: scale(1.15); }
+
+  /* ===== BACK BTN ===== */
+  .back-btn {
+    display: flex; align-items: center; gap: 6px;
+    background: none; border: none; font-family: 'Sarabun', sans-serif;
+    font-size: 15px; font-weight: 600; color: var(--blue-600);
+    cursor: pointer; padding: 0; margin-bottom: 16px;
+    transition: gap 0.15s;
+  }
+  .back-btn:hover { gap: 10px; color: var(--blue-800); }
+
+  /* ===== DETAIL HEADER ===== */
+  .detail-header {
+    background: var(--white); border-radius: var(--radius);
+    padding: 20px; margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .detail-title { font-size: 22px; font-weight: 800; color: var(--gray-900); }
+  .detail-amount { font-size: 15px; color: var(--blue-600); font-weight: 600; margin-top: 4px; }
+  .detail-note { font-size: 13px; color: var(--gray-500); margin-top: 4px; }
+
+  /* ===== PROGRESS ===== */
+  .progress-wrap { margin-top: 12px; }
+  .progress-bar-bg { background: var(--gray-100); border-radius: 99px; height: 8px; overflow: hidden; }
+  .progress-bar-fill {
+    background: linear-gradient(90deg, var(--blue-500), var(--green));
+    height: 100%; border-radius: 99px;
+    transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  .progress-label { font-size: 12px; color: var(--gray-500); margin-top: 6px; display: flex; justify-content: space-between; }
+
+  /* ===== QR CARD ===== */
+  .qr-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 18px; text-align: center;
+    box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  .qr-card img { width: 170px; height: 170px; object-fit: contain; border-radius: 10px; transition: transform 0.2s; }
+  .qr-card img:hover { transform: scale(1.04); }
+  .qr-name { font-size: 14px; font-weight: 700; color: var(--gray-900); margin-top: 8px; }
+  .qr-number { font-size: 13px; color: var(--blue-600); font-weight: 600; margin-top: 2px; }
+  .qr-actions { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+  .btn-qr-action {
+    display: flex; align-items: center; gap: 5px;
+    background: var(--blue-50); color: var(--blue-700);
+    border: 1.5px solid var(--blue-200,#bfdbfe); border-radius: 10px;
+    font-family: 'Sarabun', sans-serif; font-size: 13px; font-weight: 700;
+    padding: 8px 14px; cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-qr-action:hover { background: var(--blue-100); transform: translateY(-1px); }
+  .btn-qr-action:active { transform: scale(0.96); }
+
+  /* ===== BTNS ===== */
+  .btn-primary {
+    display: block; width: 100%;
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
+    color: var(--white); border: none; border-radius: var(--radius);
+    font-family: 'Sarabun', sans-serif; font-size: 16px; font-weight: 700;
+    padding: 16px; cursor: pointer; text-align: center;
+    box-shadow: 0 4px 14px rgba(29,78,216,0.25);
+    transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+    margin-bottom: 12px;
+  }
+  .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(29,78,216,0.32); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .btn-secondary {
+    display: block; width: 100%;
+    background: var(--white); color: var(--blue-600);
+    border: 2px solid var(--blue-500); border-radius: var(--radius);
+    font-family: 'Sarabun', sans-serif; font-size: 15px; font-weight: 700;
+    padding: 13px; cursor: pointer; text-align: center;
+    transition: background 0.15s, transform 0.1s;
+    margin-bottom: 12px;
+  }
+  .btn-secondary:hover { background: var(--blue-50); transform: translateY(-1px); }
+  .btn-danger {
+    background: #fee2e2; color: var(--red); border: none;
+    border-radius: 8px; font-family: 'Sarabun', sans-serif;
+    font-size: 13px; font-weight: 700; padding: 7px 14px; cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-danger:hover { background: #fecaca; transform: scale(1.02); }
+
+  /* ===== SLIP FORM ===== */
+  .form-group { margin-bottom: 16px; }
+  .form-label { font-size: 13px; font-weight: 700; color: var(--gray-700); margin-bottom: 6px; display: block; }
+  .form-input {
+    width: 100%; padding: 13px 14px;
+    border: 2px solid var(--gray-300); border-radius: 10px;
+    font-family: 'Sarabun', sans-serif; font-size: 15px;
+    outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    background: var(--white);
+  }
+  .form-input:focus { border-color: var(--blue-500); box-shadow: 0 0 0 3px rgba(59,130,246,0.12); }
+  .form-select {
+    width: 100%; padding: 13px 14px;
+    border: 2px solid var(--gray-300); border-radius: 10px;
+    font-family: 'Sarabun', sans-serif; font-size: 15px;
+    outline: none; background: var(--white);
+    appearance: none; cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .form-select:focus { border-color: var(--blue-500); }
+  .file-upload-area {
+    border: 2px dashed var(--gray-300); border-radius: 10px;
+    padding: 28px 16px; text-align: center; cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  }
+  .file-upload-area:hover { border-color: var(--blue-500); background: var(--blue-50); transform: scale(1.01); }
+  .file-upload-area.has-file { border-color: var(--green); background: #f0fdf4; }
+  .upload-icon { font-size: 32px; margin-bottom: 8px; }
+  .upload-text { font-size: 14px; color: var(--gray-500); }
+  .upload-text strong { color: var(--blue-600); }
+  #slip-preview { max-width: 100%; border-radius: 8px; margin-top: 10px; display: none; }
+
+  /* ===== STUDENT SELECT GRID ===== */
+  .student-select-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-top: 8px;
+  }
+  .student-chip {
+    border: 2px solid var(--gray-300); border-radius: 10px;
+    padding: 10px 8px; text-align: center; cursor: pointer;
+    font-family: 'Sarabun', sans-serif; font-size: 13px; font-weight: 600;
+    background: var(--white); transition: all 0.15s; line-height: 1.3;
+  }
+  .student-chip:hover { border-color: var(--blue-400); background: var(--blue-50); }
+  .student-chip.selected {
+    border-color: var(--blue-500); background: var(--blue-50); color: var(--blue-700);
+    transform: scale(1.02);
+  }
+  .student-chip-num { font-size: 11px; color: var(--gray-500); display: block; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55); z-index: 200;
+    align-items: center; justify-content: center;
+    animation: fadeInFast 0.2s ease;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 20px;
+    padding: 28px 24px; width: 90%; max-width: 360px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    text-align: center;
+    animation: popIn 0.25s ease both;
+  }
+  .modal-title { font-size: 20px; font-weight: 800; color: var(--gray-900); margin-bottom: 6px; }
+  .modal-sub { font-size: 14px; color: var(--gray-500); margin-bottom: 20px; }
+  .pin-input {
+    width: 100%; padding: 14px; text-align: center;
+    border: 2px solid var(--gray-300); border-radius: 10px;
+    font-size: 22px; font-family: 'Sarabun', sans-serif;
+    font-weight: 800; letter-spacing: 6px; outline: none;
+    margin-bottom: 16px; transition: border-color 0.2s;
+  }
+  .pin-input:focus { border-color: var(--blue-500); }
+  .pin-input.error { border-color: var(--red); animation: shake 0.3s; }
+  .modal-btns { display: flex; gap: 10px; }
+  .modal-btns .btn-primary { margin-bottom: 0; flex: 1; }
+  .btn-ghost {
+    flex: 1; background: var(--gray-100); color: var(--gray-700);
+    border: none; border-radius: var(--radius);
+    font-family: 'Sarabun', sans-serif; font-size: 15px; font-weight: 700;
+    padding: 14px; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-ghost:hover { background: var(--gray-300); }
+
+  /* ===== ADMIN ===== */
+  .admin-action-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; border-bottom: 1px solid var(--gray-100);
+    transition: background 0.12s;
+  }
+  .admin-action-row:last-child { border-bottom: none; }
+  .admin-action-row:hover { background: var(--blue-50); }
+  .admin-fee-name { font-size: 15px; font-weight: 700; }
+  .admin-fee-meta { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+  .btn-add {
+    display: flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
+    color: var(--white); border: none; border-radius: var(--radius);
+    font-family: 'Sarabun', sans-serif; font-size: 15px; font-weight: 700;
+    padding: 14px 20px; cursor: pointer; width: 100%; justify-content: center;
+    box-shadow: 0 4px 14px rgba(29,78,216,0.2);
+    margin-bottom: 12px;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn-add:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* ===== FORM CARD ===== */
+  .form-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  .form-card-title { font-size: 17px; font-weight: 800; margin-bottom: 16px; color: var(--gray-900); }
+
+  /* ===== HISTORY PAGE ===== */
+  .history-item {
+    padding: 16px 18px; border-bottom: 1px solid var(--gray-100);
+    display: flex; align-items: flex-start; gap: 12px;
+    transition: background 0.12s;
+    animation: slideUp 0.3s ease both;
+  }
+  .history-item:last-child { border-bottom: none; }
+  .history-item:hover { background: var(--blue-50); }
+  .history-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; color: white; flex-shrink: 0;
+  }
+  .history-body { flex: 1; min-width: 0; }
+  .history-name { font-size: 15px; font-weight: 700; color: var(--gray-900); }
+  .history-fee { font-size: 13px; color: var(--blue-600); font-weight: 600; margin-top: 2px; }
+  .history-meta { font-size: 11px; color: var(--gray-500); margin-top: 3px; }
+  .history-badge {
+    font-size: 11px; font-weight: 700; padding: 3px 8px;
+    border-radius: 99px; background: var(--blue-100); color: var(--blue-700);
+    white-space: nowrap; flex-shrink: 0; align-self: center;
+  }
+
+  /* ===== SETTINGS ===== */
+  .settings-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 18px; border-bottom: 1px solid var(--gray-100); cursor: pointer;
+    transition: background 0.12s;
+  }
+  .settings-row:last-child { border-bottom: none; }
+  .settings-row:hover { background: var(--blue-50); }
+  .settings-label { font-size: 15px; font-weight: 600; }
+  .settings-value { font-size: 13px; color: var(--gray-500); }
+  .chevron { color: var(--gray-300); font-size: 18px; transition: transform 0.15s; }
+  .settings-row:hover .chevron { transform: translateX(3px); }
+
+  /* ===== EMPTY STATE ===== */
+  .empty {
+    text-align: center; padding: 40px 20px; color: var(--gray-500);
+    animation: fadeIn 0.3s ease;
+  }
+  .empty-icon { font-size: 40px; margin-bottom: 10px; }
+  .empty-text { font-size: 15px; font-weight: 600; }
+  .empty-sub { font-size: 13px; margin-top: 4px; }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--gray-900); color: var(--white);
+    padding: 12px 24px; border-radius: 99px; font-size: 14px; font-weight: 600;
+    z-index: 999; transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.success { background: #166534; }
+  .toast.error-t { background: #991b1b; }
+
+  /* ===== LOADING ===== */
+  .loading { text-align: center; padding: 40px; color: var(--gray-500); }
+  .spinner {
+    width: 32px; height: 32px; border: 3px solid var(--gray-300);
+    border-top-color: var(--blue-500); border-radius: 50%;
+    animation: spin 0.8s linear infinite; margin: 0 auto 12px;
+  }
+  .spinner-sm {
+    width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: white; border-radius: 50%;
+    animation: spin 0.7s linear infinite; display: inline-block;
+    vertical-align: middle; margin-right: 6px;
+  }
+
+  /* ===== FILTER TABS ===== */
+  .filter-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .filter-tab {
+    padding: 7px 16px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    border: 2px solid var(--gray-300); background: var(--white); cursor: pointer;
+    font-family: 'Sarabun', sans-serif; transition: all 0.18s; color: var(--gray-700);
+  }
+  .filter-tab.active {
+    border-color: var(--blue-500); background: var(--blue-600); color: var(--white);
+    box-shadow: 0 2px 8px rgba(29,78,216,0.2);
+  }
+
+  /* slip viewer */
+  .slip-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 2px solid var(--gray-200); cursor: pointer; transition: transform 0.15s; }
+  .slip-thumb:hover { transform: scale(1.08); }
+  .slip-modal-img { max-width: 100%; border-radius: 12px; }
+
+  /* ===== QR UPLOAD PREVIEW ===== */
+  #qr-upload-preview {
+    width: 120px; height: 120px; object-fit: contain;
+    border-radius: 10px; border: 2px solid var(--gray-300);
+    display: none; margin: 10px auto 0;
+  }
+
+  /* ===== ADMIN BADGE ===== */
+  .admin-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700; color: var(--blue-400);
+    background: rgba(96,165,250,0.15); border-radius: 6px;
+    padding: 3px 8px; margin-left: 6px;
+  }
+
+  /* ===== REALTIME DOT ===== */
+  .realtime-dot {
+    display: inline-block; width: 7px; height: 7px;
+    background: var(--green); border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite; margin-right: 4px;
+  }
+
+  @media (min-width: 520px) {
+    header { padding: 24px 32px 32px; }
+    main { padding: 28px 24px 100px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div>
+        <div class="brand">เงินห้อง <span>m.4/8</span></div>
+        <div class="header-sub" id="header-sub">ระบบเก็บเงินห้องเรียน</div>
+      </div>
+      <div class="header-btns">
+        <button class="btn-header" id="btn-admin-header" onclick="goAdmin()">🔐 Admin</button>
+        <button class="btn-header" onclick="goSettingsPage()">⚙️ Setting</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== HOME PAGE ===== -->
+  <div class="page active" id="page-home">
+    <div class="section-title">รายการเก็บเงิน</div>
+    <div class="card" id="fee-list">
+      <div class="loading"><div class="spinner"></div>กำลังโหลด...</div>
+    </div>
+    <div style="margin-top:8px;text-align:center;font-size:12px;color:var(--gray-500);">
+      <span class="realtime-dot"></span>อัปเดตแบบเรียลไทม์
+    </div>
+  </div>
+
+  <!-- ===== DETAIL PAGE ===== -->
+  <div class="page" id="page-detail">
+    <button class="back-btn" onclick="goHome()">← กลับ</button>
+    <div class="detail-header card" id="detail-header"></div>
+
+    <div class="qr-card card" id="qr-section">
+      <div style="font-size:13px;font-weight:700;color:var(--gray-700);margin-bottom:10px;">📱 สแกนจ่าย PromptPay</div>
+      <img id="qr-img" src="" alt="QR Code">
+      <div class="qr-name" id="qr-name"></div>
+      <div class="qr-number" id="qr-number"></div>
+      <div class="qr-actions">
+        <button class="btn-qr-action" onclick="copyPromptPay()">📋 คัดลอกเบอร์</button>
+        <button class="btn-qr-action" onclick="downloadQR()">⬇️ ดาวน์โหลด QR</button>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="goSlip()">📎 แจ้งการชำระเงิน</button>
+
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterStudents('all',this)">ทั้งหมด</button>
+      <button class="filter-tab" onclick="filterStudents('paid',this)">จ่ายแล้ว ✅</button>
+      <button class="filter-tab" onclick="filterStudents('unpaid',this)">ยังไม่จ่าย ❌</button>
+    </div>
+
+    <div class="card" id="student-list-view"></div>
+  </div>
+
+  <!-- ===== SLIP PAGE ===== -->
+  <div class="page" id="page-slip">
+    <button class="back-btn" onclick="goDetail(currentFeeId)">← กลับ</button>
+    <div class="form-card card">
+      <div class="form-card-title">📎 แจ้งการชำระเงิน</div>
+
+      <div class="form-group">
+        <label class="form-label">เลือกชื่อของคุณ</label>
+        <div class="student-select-grid" id="slip-student-grid"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">รายการที่จ่าย</label>
+        <select class="form-select" id="slip-fee-select"><option value="">-- เลือกรายการ --</option></select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">แนบสลิปการโอน</label>
+        <div class="file-upload-area" id="upload-area" onclick="document.getElementById('slip-file').click()">
+          <div class="upload-icon">🖼️</div>
+          <div class="upload-text"><strong>กดเพื่อเลือกรูปสลิป</strong><br>รองรับ JPG, PNG</div>
+          <img id="slip-preview" alt="preview">
+        </div>
+        <input type="file" id="slip-file" accept="image/*" style="display:none" onchange="previewSlip(event)">
+      </div>
+
+      <button class="btn-primary" id="submit-slip-btn" onclick="submitSlip()">ส่งแจ้งการชำระ ✉️</button>
+      <div id="slip-error" style="color:var(--red);font-size:13px;text-align:center;display:none;margin-top:-6px;"></div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN PAGE ===== -->
+  <div class="page" id="page-admin">
+    <button class="back-btn" onclick="goHome()">← กลับหน้าแรก</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+      <div class="section-title" style="margin:0">จัดการรายการ</div>
+      <button class="btn-qr-action" onclick="goHistory()" style="font-size:12px;padding:6px 12px;">📜 ประวัติการแจ้งชำระ</button>
+    </div>
+
+    <button class="btn-add" onclick="showAddFee()">+ เพิ่มรายการเก็บเงิน</button>
+
+    <div id="add-fee-form" style="display:none">
+      <div class="form-card card">
+        <div class="form-card-title">เพิ่มรายการใหม่</div>
+        <div class="form-group">
+          <label class="form-label">ชื่อรายการ</label>
+          <input class="form-input" id="new-fee-name" placeholder="เช่น ค่าบำรุงห้อง เทอม 1">
+        </div>
+        <div class="form-group">
+          <label class="form-label">จำนวนเงิน (บาท)</label>
+          <input class="form-input" type="number" id="new-fee-amount" placeholder="เช่น 200">
+        </div>
+        <div class="form-group">
+          <label class="form-label">หมายเหตุ (ไม่บังคับ)</label>
+          <input class="form-input" id="new-fee-note" placeholder="เช่น ครบกำหนด 31 ม.ค.">
+        </div>
+        <button class="btn-primary" onclick="addFee()" style="margin-bottom:8px">บันทึก</button>
+        <button class="btn-secondary" onclick="document.getElementById('add-fee-form').style.display='none'">ยกเลิก</button>
+      </div>
+    </div>
+
+    <div class="section-title">รายการทั้งหมด</div>
+    <div class="card" id="admin-fee-list"></div>
+
+    <div style="margin-top:16px">
+      <button class="btn-secondary" onclick="goSettingsPage()">⚙️ ตั้งค่าระบบ (PIN พิเศษ)</button>
+    </div>
+  </div>
+
+  <!-- ===== HISTORY PAGE ===== -->
+  <div class="page" id="page-history">
+    <button class="back-btn" onclick="showPage('page-admin')">← กลับหลังบ้าน</button>
+    <div class="section-title">ประวัติการแจ้งชำระ</div>
+    <div class="card" id="history-list"></div>
+  </div>
+
+  <!-- ===== ADMIN DETAIL (mark paid) ===== -->
+  <div class="page" id="page-admin-detail">
+    <button class="back-btn" onclick="showPage('page-admin')">← กลับหลังบ้าน</button>
+    <div class="detail-header card" id="admin-detail-header"></div>
+    <div class="card" id="admin-student-list"></div>
+    <div style="margin-top:12px">
+      <button class="btn-danger" style="width:100%;padding:13px;border-radius:var(--radius);font-size:14px" onclick="deleteFee()">🗑️ ลบรายการนี้</button>
+    </div>
+  </div>
+
+  <!-- ===== SETTINGS PAGE ===== -->
+  <div class="page" id="page-settings">
+    <button class="back-btn" onclick="showPage('page-admin')">← กลับหลังบ้าน</button>
+    <div class="section-title">ตั้งค่าระบบ</div>
+    <div class="card">
+      <div class="settings-row" onclick="changePin()">
+        <div>
+          <div class="settings-label">🔐 เปลี่ยน PIN หลังบ้าน</div>
+          <div class="settings-value">PIN ปัจจุบัน: ••••••</div>
+        </div>
+        <span class="chevron">›</span>
+      </div>
+      <div class="settings-row" onclick="editTelegram()">
+        <div>
+          <div class="settings-label">✈️ ตั้งค่า Telegram Bot</div>
+          <div class="settings-value" id="settings-tg-info">สำหรับรับสลิปการชำระ</div>
+        </div>
+        <span class="chevron">›</span>
+      </div>
+      <div class="settings-row" onclick="editQR()">
+        <div>
+          <div class="settings-label">📱 แก้ไข QR / PromptPay</div>
+          <div class="settings-value" id="settings-qr-info">กำลังโหลด...</div>
+        </div>
+        <span class="chevron">›</span>
+      </div>
+    </div>
+    <div style="margin-top:20px;text-align:center;font-size:12px;color:var(--gray-400);">
+      เงินห้อง m.4/8 — v2.0
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== PIN MODAL ===== -->
+<div class="modal-overlay" id="pin-modal">
+  <div class="modal">
+    <div class="modal-title" id="pin-modal-title">🔐 ใส่ PIN</div>
+    <div class="modal-sub" id="pin-modal-sub">กรุณาใส่ PIN เพื่อเข้าใช้งาน</div>
+    <input class="pin-input" type="password" id="pin-input" maxlength="10" placeholder="••••••"
+      onkeydown="if(event.key==='Enter')confirmPin()">
+    <div class="modal-btns">
+      <button class="btn-ghost" onclick="closePin()">ยกเลิก</button>
+      <button class="btn-primary" onclick="confirmPin()" style="margin-bottom:0">ยืนยัน</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHANGE PIN MODAL ===== -->
+<div class="modal-overlay" id="change-pin-modal">
+  <div class="modal">
+    <div class="modal-title">🔐 เปลี่ยน PIN หลังบ้าน</div>
+    <div class="modal-sub">ใส่ PIN ใหม่ที่ต้องการ</div>
+    <input class="pin-input" type="password" id="new-pin-input" maxlength="10" placeholder="PIN ใหม่">
+    <input class="pin-input" type="password" id="new-pin-confirm" maxlength="10" placeholder="ยืนยัน PIN ใหม่" style="margin-top:8px">
+    <div class="modal-btns" style="margin-top:4px">
+      <button class="btn-ghost" onclick="closeChangePinModal()">ยกเลิก</button>
+      <button class="btn-primary" onclick="saveNewPin()" style="margin-bottom:0">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EDIT QR MODAL ===== -->
+<div class="modal-overlay" id="qr-modal">
+  <div class="modal" style="text-align:left">
+    <div class="modal-title" style="text-align:center">📱 แก้ไข PromptPay</div>
+    <div style="margin-bottom:14px"></div>
+    <div class="form-group">
+      <label class="form-label">เบอร์พร้อมเพย์</label>
+      <input class="form-input" id="qr-phone" placeholder="เช่น 092-823-1638">
+    </div>
+    <div class="form-group">
+      <label class="form-label">ชื่อบัญชี</label>
+      <input class="form-input" id="qr-acc-name" placeholder="เช่น ด.ช.ศักดิเดช กาเซ็ม">
+    </div>
+    <div class="form-group">
+      <label class="form-label">รูป QR Code (ไม่บังคับ — แนบรูปจากเครื่อง)</label>
+      <div class="file-upload-area" id="qr-upload-area" onclick="document.getElementById('qr-img-file').click()" style="padding:16px">
+        <div class="upload-text"><strong>กดเพื่อเลือกรูป QR</strong><br>รองรับ JPG, PNG</div>
+        <img id="qr-upload-preview" alt="QR Preview">
+      </div>
+      <input type="file" id="qr-img-file" accept="image/*" style="display:none" onchange="previewQRImg(event)">
+    </div>
+    <div class="modal-btns">
+      <button class="btn-ghost" onclick="closeQRModal()">ยกเลิก</button>
+      <button class="btn-primary" onclick="saveQR()" style="margin-bottom:0">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TELEGRAM MODAL ===== -->
+<div class="modal-overlay" id="tg-modal">
+  <div class="modal" style="text-align:left">
+    <div class="modal-title" style="text-align:center">✈️ Telegram Bot</div>
+    <div style="margin-bottom:14px"></div>
+    <div class="form-group">
+      <label class="form-label">Bot Token</label>
+      <input class="form-input" id="tg-token" placeholder="1234567890:ABC...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Chat ID</label>
+      <input class="form-input" id="tg-chatid" placeholder="เช่น 123456789">
+    </div>
+    <div class="modal-btns">
+      <button class="btn-ghost" onclick="closeTGModal()">ยกเลิก</button>
+      <button class="btn-primary" onclick="saveTG()" style="margin-bottom:0">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIP IMAGE MODAL ===== -->
+<div class="modal-overlay" id="slip-img-modal" onclick="this.classList.remove('open')">
+  <div style="max-width:360px;width:90%;padding:8px">
+    <img id="slip-img-big" class="slip-modal-img" src="" alt="สลิป">
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, set, get, onValue, push, remove, update }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+// ===== FIREBASE CONFIG =====
+const firebaseConfig = {
+  apiKey: "AIzaSyDYKcyAdQhosMpbH8VWTQygJ_g33V4RYgI",
+  authDomain: "fee-classroom.firebaseapp.com",
+  databaseURL: "https://fee-classroom-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "fee-classroom",
+  storageBucket: "fee-classroom.firebasestorage.app",
+  messagingSenderId: "43874790795",
+  appId: "1:43874790795:web:dbe6e2486a9d92811dd38e"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// ===== STUDENTS =====
+const STUDENTS = [
+  {no:1,name:"นายภัทรดนัย ยืนทน"},{no:2,name:"นายศักดิเดช กาเซ็ม"},
+  {no:3,name:"นายชนสรณ์ ทิพย์ปัญญา"},{no:4,name:"นายภัทรชนน วงศ์สุวรรณ"},
+  {no:5,name:"นายกรรณภัทร โมดำ"},{no:6,name:"นายศิรวุฒิ กาติ๊บ"},
+  {no:7,name:"นายนราวุฒิ วรจักร์"},{no:8,name:"นายพีรวิชญ์ ใจเที่ยง"},
+  {no:9,name:"นายจักรภัทร หงษ์พรม"},{no:10,name:"นายพัชรพล นิลนามะ"},
+  {no:11,name:"นายกรรชัย ทาบัญหาร"},{no:12,name:"นายชาญยุทธ แก้ววิไลย์"},
+  {no:13,name:"นายณัฐกรณ์ วังหิน"},{no:14,name:"นายณัฐภูมิ มาตกลาง"},
+  {no:15,name:"นายภัทรพล โพธิ์ทอง"},{no:16,name:"นายปฏิพัฒน์ บินทะนะ"},
+  {no:17,name:"นายกิตติกวิน กองสมบัติ"},{no:18,name:"นางสาวปลิษา คูณดก"},
+  {no:19,name:"นางสาวณัจฉริยา สุกรรณ์"},{no:20,name:"นางสาวชนัญธิดา วิทยาวงค์"},
+  {no:21,name:"นางสาวธนาพร สายิ้ม"},{no:22,name:"นางสาวนันทิพร จีนตานนท์"},
+  {no:23,name:"นางสาววิชุดา สมประเสริฐ"},{no:24,name:"นางสาวกัญญาพัชร์ หงษ์สีทอง"},
+  {no:25,name:"นางสาววรรณวิสา จันทร์เจริญ"},{no:26,name:"นางสาวกันยภร เฮ้าประมงค์"},
+  {no:27,name:"นางสาวกีรติ เขียวขำ"},{no:28,name:"นางสาวชนัญชิดา ถ้ำแก้ว"},
+  {no:29,name:"นางสาวตรีชฎาพร ปัตเสน"},{no:30,name:"นางสาวปิยฉัตร ศรีวิพันธ์"},
+  {no:31,name:"นางสาวกัญญาวีย์ อันนคร"},{no:32,name:"นางสาววรกัญญา คำมุงคุณ"},
+  {no:33,name:"นางสาววิจิตรา แสงอุทัย"},{no:34,name:"นางสาววินิดา ลึกสีทา"},
+  {no:35,name:"นางสาวกาญจนา จันแสง"},{no:36,name:"นางสาวภัทรมล สุนทอง"},
+  {no:37,name:"นางสาวนันทพร สีหะวงษ์"},{no:38,name:"นางสาวพรไพลิน ดีเดิม"},
+  {no:39,name:"นางสาวรัชฎาวรรณ สายสังข์"},{no:40,name:"นางสาวธัญญารัตน์ พรมโคตร"},
+  {no:41,name:"นางสาวอัยลดา ทิพย์สูงเนิน"},{no:42,name:"นางสาวนิจพร ผาตะนนท์"}
+];
+
+// ===== STATE =====
+window.currentFeeId = null;
+window.currentFeeData = null;
+window.allFees = {};
+window.filterMode = 'all';
+let pinCallback = null;
+let pinTarget = null;
+let adminUnlocked = false;
+let settingsUnlocked = false;
+let slipSelectedStudent = null;
+let qrImgBase64 = ''; // temp holder for QR image upload
+let currentQRPhone = '';
+
+// ===== INIT =====
+window.addEventListener('load', () => {
+  initSettings();
+  loadFees();
+});
+
+function initSettings() {
+  const settingsRef = ref(db, 'settings');
+  onValue(settingsRef, snap => {
+    const data = snap.val() || {};
+    if (!data.adminPin)    set(ref(db,'settings/adminPin'), '112233');
+    if (!data.settingsPin) set(ref(db,'settings/settingsPin'), 'm.4/8');
+    if (!data.qrPhone) {
+      set(ref(db,'settings/qrPhone'), '092-823-1638');
+      set(ref(db,'settings/qrName'), 'ด.ช.ศักดิเดช กาเซ็ม');
+      set(ref(db,'settings/qrImg'), '');
+    }
+    document.getElementById('settings-qr-info').textContent =
+      (data.qrPhone||'092-823-1638') + ' · ' + (data.qrName||'ด.ช.ศักดิเดช กาเซ็ม');
+    updateQRDisplay(data);
+    currentQRPhone = data.qrPhone || '092-823-1638';
+  });
+}
+
+function updateQRDisplay(data) {
+  const phone = data?.qrPhone || '092-823-1638';
+  const name  = data?.qrName  || 'ด.ช.ศักดิเดช กาเซ็ม';
+  const img   = data?.qrImg   || '';
+  currentQRPhone = phone;
+  document.getElementById('qr-name').textContent = name;
+  document.getElementById('qr-number').textContent = '📞 ' + phone;
+  const qrImgEl = document.getElementById('qr-img');
+  if (img) {
+    qrImgEl.src = img;
+  } else {
+    const numericPhone = phone.replace(/-/g,'');
+    qrImgEl.src = `https://promptpay.io/${numericPhone}.png`;
+  }
+  qrImgEl.style.display = '';
+}
+
+// ===== COPY PROMPTPAY =====
+window.copyPromptPay = function() {
+  const num = currentQRPhone.replace(/-/g,'');
+  navigator.clipboard.writeText(num).then(() => {
+    showToast('คัดลอกเบอร์แล้ว 📋','success');
+  }).catch(() => {
+    // fallback
+    const ta = document.createElement('textarea');
+    ta.value = num; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('คัดลอกเบอร์แล้ว 📋','success');
+  });
+};
+
+// ===== DOWNLOAD QR =====
+window.downloadQR = function() {
+  const imgEl = document.getElementById('qr-img');
+  const src = imgEl.src;
+  if (!src) return;
+
+  // if base64
+  if (src.startsWith('data:')) {
+    const a = document.createElement('a');
+    a.href = src; a.download = 'promptpay-qr.png'; a.click();
+    return;
+  }
+  // fetch image and download
+  fetch(src).then(r => r.blob()).then(blob => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'promptpay-qr.png'; a.click();
+    URL.revokeObjectURL(url);
+  }).catch(() => {
+    // open in new tab as fallback
+    window.open(src, '_blank');
+  });
+  showToast('กำลังดาวน์โหลด QR... ⬇️','');
+};
+
+// ===== LOAD FEES =====
+function loadFees() {
+  const feesRef = ref(db, 'fees');
+  onValue(feesRef, snap => {
+    const data = snap.val() || {};
+    window.allFees = data;
+    renderHome(data);
+    if (document.getElementById('page-detail').classList.contains('active') && window.currentFeeId) {
+      renderDetail(window.currentFeeId, data[window.currentFeeId]);
+    }
+    if (document.getElementById('page-admin').classList.contains('active')) {
+      renderAdminFeeList(data);
+    }
+  });
+}
+
+function renderHome(fees) {
+  const el = document.getElementById('fee-list');
+  const keys = Object.keys(fees);
+  if (!keys.length) {
+    el.innerHTML = `<div class="empty"><div class="empty-icon">💰</div><div class="empty-text">ยังไม่มีรายการเก็บเงิน</div><div class="empty-sub">ผู้ดูแลสามารถเพิ่มได้ที่หลังบ้าน</div></div>`;
+    return;
+  }
+  el.innerHTML = keys.map((id, i) => {
+    const fee = fees[id];
+    const paid = countPaid(fee.students);
+    const total = 42;
+    const unpaid = total - paid;
+    return `<div class="fee-item" onclick="goDetail('${id}')" style="animation-delay:${i*0.05}s">
+      <div class="fee-item-left">
+        <div class="fee-item-name">${fee.name}</div>
+        <div class="fee-item-amount">฿${Number(fee.amount).toLocaleString()} / คน${fee.note ? ' · '+fee.note : ''}</div>
+      </div>
+      <div class="fee-item-right">
+        <span class="pill pill-green">✅ ${paid}</span>
+        <span class="pill pill-red">❌ ${unpaid}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function countPaid(students) {
+  if (!students) return 0;
+  return Object.values(students).filter(v => v === true).length;
+}
+
+// ===== DETAIL =====
+window.goDetail = function(id) {
+  window.currentFeeId = id;
+  window.filterMode = 'all';
+  document.querySelectorAll('.filter-tab').forEach((t,i) => t.classList.toggle('active', i===0));
+  const fee = window.allFees[id];
+  if (!fee) return;
+  window.currentFeeData = fee;
+  renderDetail(id, fee);
+  showPage('page-detail');
+};
+
+function renderDetail(id, fee) {
+  if (!fee) return;
+  const paid = countPaid(fee.students);
+  const total = 42;
+  const pct = Math.round(paid/total*100);
+  const collected = paid * Number(fee.amount);
+
+  document.getElementById('detail-header').innerHTML = `
+    <div class="detail-title">${fee.name}</div>
+    <div class="detail-amount">฿${Number(fee.amount).toLocaleString()} / คน${fee.note ? ' · '+fee.note : ''}</div>
+    <div class="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%" id="prog-fill"></div></div>
+      <div class="progress-label">
+        <span>เก็บได้ ฿${collected.toLocaleString()}</span>
+        <span>${paid}/${total} คน (${pct}%)</span>
+      </div>
+    </div>
+  `;
+  // animate progress bar
+  setTimeout(() => {
+    const fill = document.getElementById('prog-fill');
+    if (fill) fill.style.width = pct + '%';
+  }, 50);
+
+  get(ref(db,'settings')).then(s => { updateQRDisplay(s.val()||{}); });
+  renderStudentList(fee);
+}
+
+function renderStudentList(fee) {
+  const el = document.getElementById('student-list-view');
+  const students = fee?.students || {};
+  let list = STUDENTS;
+  if (window.filterMode === 'paid')   list = STUDENTS.filter(s => students[s.no] === true);
+  if (window.filterMode === 'unpaid') list = STUDENTS.filter(s => students[s.no] !== true);
+
+  if (!list.length) {
+    el.innerHTML = `<div class="empty"><div class="empty-icon">${window.filterMode==='paid'?'✅':'❌'}</div><div class="empty-text">ไม่มีรายชื่อ</div></div>`;
+    return;
+  }
+  el.innerHTML = list.map(s => {
+    const paid = students[s.no] === true;
+    return `<div class="student-item">
+      <span class="student-num">${s.no}</span>
+      <span class="student-name">${s.name}</span>
+      <span class="status-icon">${paid ? '✅' : '❌'}</span>
+    </div>`;
+  }).join('');
+}
+
+window.filterStudents = function(mode, el) {
+  window.filterMode = mode;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderStudentList(window.currentFeeData);
+};
+
+// ===== SLIP =====
+window.goSlip = function() {
+  slipSelectedStudent = null;
+  const grid = document.getElementById('slip-student-grid');
+  grid.innerHTML = STUDENTS.map(s =>
+    `<div class="student-chip" onclick="selectStudent(${s.no}, this)">
+      <span class="student-chip-num">เลขที่ ${s.no}</span>
+      ${s.name.replace(/^(นาย|นางสาว)/,'')}
+    </div>`
+  ).join('');
+
+  const sel = document.getElementById('slip-fee-select');
+  sel.innerHTML = '<option value="">-- เลือกรายการ --</option>' +
+    Object.entries(window.allFees).map(([id,f]) =>
+      `<option value="${id}"${id===window.currentFeeId?' selected':''}>${f.name} (฿${Number(f.amount).toLocaleString()})</option>`
+    ).join('');
+
+  document.getElementById('slip-preview').style.display = 'none';
+  document.getElementById('upload-area').classList.remove('has-file');
+  document.getElementById('slip-file').value = '';
+  document.getElementById('slip-error').style.display = 'none';
+  const btn = document.getElementById('submit-slip-btn');
+  btn.textContent = 'ส่งแจ้งการชำระ ✉️';
+  btn.disabled = false;
+  showPage('page-slip');
+};
+
+window.selectStudent = function(no, el) {
+  document.querySelectorAll('.student-chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  slipSelectedStudent = no;
+};
+
+window.previewSlip = function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = document.getElementById('slip-preview');
+    img.src = ev.target.result;
+    img.style.display = 'block';
+    document.getElementById('upload-area').classList.add('has-file');
+  };
+  reader.readAsDataURL(file);
+};
+
+window.submitSlip = async function() {
+  const errEl = document.getElementById('slip-error');
+  errEl.style.display = 'none';
+
+  if (!slipSelectedStudent) { showError(errEl,'กรุณาเลือกชื่อของคุณ'); return; }
+  const feeId = document.getElementById('slip-fee-select').value;
+  if (!feeId) { showError(errEl,'กรุณาเลือกรายการ'); return; }
+  const file = document.getElementById('slip-file').files[0];
+  if (!file) { showError(errEl,'กรุณาแนบสลิป'); return; }
+
+  const btn = document.getElementById('submit-slip-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-sm"></span>กำลังส่ง...';
+
+  const student = STUDENTS.find(s => s.no === slipSelectedStudent);
+  const fee = window.allFees[feeId];
+
+  const now = new Date();
+  const timeStr = now.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})
+    + ' เวลา ' + now.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}) + ' น.';
+
+  // run base64 conversion + settings fetch in parallel
+  const [b64, settingsSnap] = await Promise.all([
+    toBase64(file),
+    get(ref(db,'settings'))
+  ]);
+
+  const settings = settingsSnap.val() || {};
+  const botToken = settings.telegramToken || '';
+  const chatId   = settings.telegramChatId || '';
+
+  // format Telegram caption with HTML parse_mode
+  const caption =
+`<b>💰 แจ้งชำระเงิน — เงินห้อง m.4/8</b>
+─────────────────────
+👤 <b>ชื่อ:</b> ${student.name}
+🔢 <b>เลขที่:</b> ${student.no}
+📋 <b>รายการ:</b> ${fee.name}
+💵 <b>จำนวน:</b> ฿${Number(fee.amount).toLocaleString()}
+🕐 <b>เวลา:</b> ${timeStr}
+─────────────────────`;
+
+  // send Telegram + save history in parallel
+  const tasks = [];
+
+  if (botToken && chatId) {
+    tasks.push(
+      (async () => {
+        try {
+          const formData = new FormData();
+          formData.append('chat_id', chatId);
+          formData.append('caption', caption);
+          formData.append('parse_mode', 'HTML');
+          formData.append('photo', file);
+          await fetch(`https://api.telegram.org/bot${botToken}/sendPhoto`,
+            { method:'POST', body: formData });
+        } catch(e) { console.log('Telegram error', e); }
+      })()
+    );
+  }
+
+  tasks.push(
+    push(ref(db,'history'), {
+      studentNo: student.no,
+      studentName: student.name,
+      feeId, feeName: fee.name, feeAmount: fee.amount,
+      slipBase64: b64,
+      time: Date.now()
+    })
+  );
+
+  await Promise.all(tasks);
+
+  showToast('ส่งแจ้งชำระเรียบร้อย! 🎉','success');
+  goDetail(feeId);
+};
+
+function toBase64(file) {
+  return new Promise(res => {
+    const r = new FileReader();
+    r.onload = e => res(e.target.result);
+    r.readAsDataURL(file);
+  });
+}
+
+function showError(el, msg) {
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+// ===== PIN SYSTEM =====
+window.goAdmin = function() {
+  if (!adminUnlocked) {
+    openPin('admin', () => {
+      adminUnlocked = true;
+      updateAdminBadge();
+      showPage('page-admin');
+    });
+  } else {
+    showPage('page-admin');
+  }
+};
+
+function updateAdminBadge() {
+  const btn = document.getElementById('btn-admin-header');
+  if (adminUnlocked) {
+    btn.innerHTML = '🔓 Admin';
+    btn.classList.add('admin-active');
+  } else {
+    btn.innerHTML = '🔐 Admin';
+    btn.classList.remove('admin-active');
+  }
+}
+
+function openPin(target, cb) {
+  pinTarget = target;
+  pinCallback = cb;
+  const titles = { admin:'🔐 PIN หลังบ้าน', settings:'🔐 PIN ตั้งค่า' };
+  document.getElementById('pin-modal-title').textContent = titles[target] || '🔐 ใส่ PIN';
+  document.getElementById('pin-modal-sub').textContent =
+    target==='admin' ? 'ใส่ PIN เพื่อแก้ไขข้อมูล' : 'ใส่ PIN เพื่อเข้าตั้งค่าระบบ';
+  document.getElementById('pin-input').value = '';
+  document.getElementById('pin-input').classList.remove('error');
+  document.getElementById('pin-modal').classList.add('open');
+  setTimeout(() => document.getElementById('pin-input').focus(), 100);
+}
+
+window.closePin = function() {
+  document.getElementById('pin-modal').classList.remove('open');
+  pinCallback = null;
+};
+
+window.confirmPin = async function() {
+  const entered = document.getElementById('pin-input').value.trim();
+  const settings = (await get(ref(db,'settings'))).val() || {};
+  const correct = pinTarget==='admin'
+    ? (settings.adminPin || '112233')
+    : (settings.settingsPin || 'm.4/8');
+  if (entered === correct) {
+    document.getElementById('pin-modal').classList.remove('open');
+    if (pinCallback) pinCallback();
+  } else {
+    const inp = document.getElementById('pin-input');
+    inp.classList.add('error');
+    inp.value = '';
+    setTimeout(() => inp.classList.remove('error'), 400);
+    showToast('PIN ไม่ถูกต้อง ❌','error-t');
+  }
+};
+
+// ===== ADMIN =====
+function renderAdminFeeList(fees) {
+  const el = document.getElementById('admin-fee-list');
+  const keys = Object.keys(fees);
+  if (!keys.length) {
+    el.innerHTML = `<div class="empty"><div class="empty-icon">📋</div><div class="empty-text">ยังไม่มีรายการ</div></div>`;
+    return;
+  }
+  el.innerHTML = keys.map(id => {
+    const fee = fees[id];
+    const paid = countPaid(fee.students);
+    return `<div class="admin-action-row">
+      <div>
+        <div class="admin-fee-name">${fee.name}</div>
+        <div class="admin-fee-meta">฿${Number(fee.amount).toLocaleString()} · จ่ายแล้ว ${paid}/42 คน</div>
+      </div>
+      <button class="pill pill-blue" style="cursor:pointer;border:none;font-family:Sarabun,sans-serif" onclick="openAdminDetail('${id}')">จัดการ</button>
+    </div>`;
+  }).join('');
+}
+
+window.showAddFee = function() {
+  document.getElementById('add-fee-form').style.display = 'block';
+  document.getElementById('new-fee-name').value = '';
+  document.getElementById('new-fee-amount').value = '';
+  document.getElementById('new-fee-note').value = '';
+  document.getElementById('new-fee-name').focus();
+};
+
+window.addFee = async function() {
+  const name   = document.getElementById('new-fee-name').value.trim();
+  const amount = document.getElementById('new-fee-amount').value.trim();
+  if (!name || !amount) { showToast('กรุณากรอกให้ครบ','error-t'); return; }
+  const newRef = push(ref(db,'fees'));
+  await set(newRef, {
+    name, amount: Number(amount),
+    note: document.getElementById('new-fee-note').value.trim(),
+    students:{}, createdAt: Date.now()
+  });
+  document.getElementById('add-fee-form').style.display = 'none';
+  showToast('เพิ่มรายการแล้ว ✅','success');
+};
+
+// ===== HISTORY PAGE =====
+window.goHistory = function() {
+  loadHistory();
+  showPage('page-history');
+};
+
+function loadHistory() {
+  onValue(ref(db,'history'), snap => {
+    const data = snap.val() || {};
+    const el = document.getElementById('history-list');
+    const entries = Object.values(data).sort((a,b) => b.time - a.time);
+    if (!entries.length) {
+      el.innerHTML = `<div class="empty"><div class="empty-icon">📜</div><div class="empty-text">ยังไม่มีประวัติ</div><div class="empty-sub">จะแสดงเมื่อมีการแจ้งชำระ</div></div>`;
+      return;
+    }
+    el.innerHTML = entries.map((e, i) => {
+      const d = new Date(e.time);
+      const timeStr = d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})
+        + ' · ' + d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}) + ' น.';
+      const shortName = e.studentName.replace(/^(นาย|นางสาว)/,'');
+      const initial = shortName.charAt(0);
+      const hasSlip = e.slipBase64 && e.slipBase64.length > 100;
+      return `<div class="history-item" style="animation-delay:${i*0.04}s">
+        <div class="history-avatar">${initial}</div>
+        <div class="history-body">
+          <div class="history-name">เลขที่ ${e.studentNo} · ${e.studentName}</div>
+          <div class="history-fee">📋 ${e.feeName} — ฿${Number(e.feeAmount).toLocaleString()}</div>
+          <div class="history-meta">🕐 ${timeStr}</div>
+          ${hasSlip ? `<div style="margin-top:6px"><img class="slip-thumb" src="${e.slipBase64}" onclick="openSlipImg('${i}')" data-src="${e.slipBase64}"></div>` : ''}
+        </div>
+        <div class="history-badge">แจ้งแล้ว</div>
+      </div>`;
+    }).join('');
+
+    // store refs for slip modal
+    window._historyEntries = entries;
+  }, { onlyOnce: false });
+}
+
+window.openSlipImg = function(idx) {
+  if (!window._historyEntries) return;
+  const e = window._historyEntries[idx];
+  if (!e?.slipBase64) return;
+  document.getElementById('slip-img-big').src = e.slipBase64;
+  document.getElementById('slip-img-modal').classList.add('open');
+};
+
+// ===== ADMIN DETAIL =====
+window.currentAdminFeeId = null;
+window.openAdminDetail = function(id) {
+  window.currentAdminFeeId = id;
+  const fee = window.allFees[id];
+  const paid = countPaid(fee.students);
+  document.getElementById('admin-detail-header').innerHTML = `
+    <div class="detail-title">${fee.name}</div>
+    <div class="detail-amount">฿${Number(fee.amount).toLocaleString()} / คน · จ่ายแล้ว ${paid}/42</div>
+  `;
+  renderAdminStudentList(fee);
+  showPage('page-admin-detail');
+};
+
+function renderAdminStudentList(fee) {
+  const el = document.getElementById('admin-student-list');
+  const students = fee?.students || {};
+  el.innerHTML = STUDENTS.map(s => {
+    const paid = students[s.no] === true;
+    return `<div class="student-item">
+      <span class="student-num">${s.no}</span>
+      <span class="student-name">${s.name}</span>
+      <button class="toggle-btn" onclick="togglePaid(${s.no}, ${paid})">${paid ? '✅' : '❌'}</button>
+    </div>`;
+  }).join('');
+}
+
+window.togglePaid = async function(no, currentPaid) {
+  const feeRef = ref(db, `fees/${window.currentAdminFeeId}/students/${no}`);
+  await set(feeRef, !currentPaid);
+  showToast(!currentPaid ? '✅ บันทึกว่าจ่ายแล้ว' : '❌ ยกเลิกการจ่าย', !currentPaid?'success':'');
+  const snap = await get(ref(db, `fees/${window.currentAdminFeeId}`));
+  window.allFees[window.currentAdminFeeId] = snap.val();
+  renderAdminStudentList(snap.val());
+};
+
+window.deleteFee = async function() {
+  if (!confirm(`ลบรายการ "${window.allFees[window.currentAdminFeeId]?.name}" จริงมั้ย?`)) return;
+  await remove(ref(db, `fees/${window.currentAdminFeeId}`));
+  showToast('ลบรายการแล้ว','');
+  showPage('page-admin');
+};
+
+// ===== SETTINGS =====
+window.goSettingsPage = function() {
+  if (!settingsUnlocked) {
+    openPin('settings', () => {
+      settingsUnlocked = true;
+      showPage('page-settings');
+    });
+  } else {
+    showPage('page-settings');
+  }
+};
+
+window.changePin = function() {
+  document.getElementById('new-pin-input').value = '';
+  document.getElementById('new-pin-confirm').value = '';
+  document.getElementById('change-pin-modal').classList.add('open');
+};
+
+window.closeChangePinModal = function() {
+  document.getElementById('change-pin-modal').classList.remove('open');
+};
+
+window.saveNewPin = async function() {
+  const p1 = document.getElementById('new-pin-input').value.trim();
+  const p2 = document.getElementById('new-pin-confirm').value.trim();
+  if (!p1) { showToast('กรุณาใส่ PIN ใหม่','error-t'); return; }
+  if (p1 !== p2) { showToast('PIN ไม่ตรงกัน ❌','error-t'); return; }
+  await set(ref(db,'settings/adminPin'), p1);
+  document.getElementById('change-pin-modal').classList.remove('open');
+  showToast('เปลี่ยน PIN เรียบร้อย ✅','success');
+};
+
+// QR upload preview
+window.previewQRImg = function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    qrImgBase64 = ev.target.result;
+    const prev = document.getElementById('qr-upload-preview');
+    prev.src = qrImgBase64;
+    prev.style.display = 'block';
+    document.getElementById('qr-upload-area').classList.add('has-file');
+  };
+  reader.readAsDataURL(file);
+};
+
+window.editQR = function() {
+  get(ref(db,'settings')).then(snap => {
+    const d = snap.val() || {};
+    document.getElementById('qr-phone').value = d.qrPhone || '';
+    document.getElementById('qr-acc-name').value = d.qrName || '';
+    // show existing QR image
+    qrImgBase64 = d.qrImg || '';
+    const prev = document.getElementById('qr-upload-preview');
+    if (qrImgBase64) {
+      prev.src = qrImgBase64;
+      prev.style.display = 'block';
+      document.getElementById('qr-upload-area').classList.add('has-file');
+    } else {
+      prev.style.display = 'none';
+      document.getElementById('qr-upload-area').classList.remove('has-file');
+    }
+    document.getElementById('qr-modal').classList.add('open');
+  });
+};
+
+window.closeQRModal = function() {
+  document.getElementById('qr-modal').classList.remove('open');
+  qrImgBase64 = '';
+};
+
+window.saveQR = async function() {
+  const phone = document.getElementById('qr-phone').value.trim();
+  const name  = document.getElementById('qr-acc-name').value.trim();
+  await update(ref(db,'settings'), {
+    qrPhone: phone,
+    qrName: name,
+    qrImg: qrImgBase64  // base64 or '' if none
+  });
+  document.getElementById('qr-modal').classList.remove('open');
+  showToast('บันทึกข้อมูล QR แล้ว ✅','success');
+};
+
+// ===== TELEGRAM SETTINGS =====
+window.editTelegram = function() {
+  get(ref(db,'settings')).then(snap => {
+    const d = snap.val() || {};
+    document.getElementById('tg-token').value = d.telegramToken || '';
+    document.getElementById('tg-chatid').value = d.telegramChatId || '';
+    document.getElementById('tg-modal').classList.add('open');
+  });
+};
+window.closeTGModal  = function() { document.getElementById('tg-modal').classList.remove('open'); };
+window.saveTG = async function() {
+  const token  = document.getElementById('tg-token').value.trim();
+  const chatId = document.getElementById('tg-chatid').value.trim();
+  if (!token || !chatId) { showToast('กรุณากรอกให้ครบ','error-t'); return; }
+  await update(ref(db,'settings'), { telegramToken: token, telegramChatId: chatId });
+  document.getElementById('tg-modal').classList.remove('open');
+  document.getElementById('settings-tg-info').textContent = 'เชื่อมต่อแล้ว ✅';
+  showToast('บันทึก Telegram Bot แล้ว ✅','success');
+};
+
+// ===== NAV HELPERS =====
+window.goHome = function() { showPage('page-home'); };
+window.showPage = showPage;
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'page-admin') renderAdminFeeList(window.allFees);
+}
+
+// ===== TOAST =====
+window.showToast = function(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(() => t.classList.remove('show'), 3000);
+};
+
+</script>
+</body>
+</html>
